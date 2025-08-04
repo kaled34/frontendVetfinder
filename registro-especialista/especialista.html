@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Registro Especialista</title>
+  <link rel="stylesheet" href="css/especialista.css"/>
+</head>
+<body>
+  <header class="header-volver">
+    <img src="../imagenes/icono casa.png" class="icono-casa" alt="Inicio" onclick="location.href='../index.html'">
+  </header>
+  <div class="form-container">
+    <img src="../imagenes/logo.png" class="logo" alt="Logo Vetfinder">
+    <h1>REGÍSTRATE – ESPECIALISTA</h1>
+    <form id="especialistaForm">
+      <input type="email" id="email" placeholder="Correo electrónico" required>
+      
+      <!-- CAMBIO: Campos separados verticalmente -->
+      <input type="text" id="nombre" placeholder="Nombre" required>
+      <input type="text" id="apellidos" placeholder="Apellidos" required>
+      
+      <input type="tel" id="telefono" placeholder="Teléfono" required>
+      <input type="password" id="password" placeholder="Contraseña" required>
+      <select id="calle" required>
+        <option value="">Selecciona calle</option>
+        <option>AV. De los Tréboles</option>
+        <option>AV. De los DÁTILES</option>
+        <option>AV. Del Tule</option>
+      </select>
+      <input type="text" id="consultorio" placeholder="Nombre del consultorio" required>
+      <select id="especialidad" required>
+        <option value="">Especialidad</option>
+       <option>Medicina general</option>
+        <option>Cirugía Veterinaria</option>
+        <option>Dermatología veterinaria</option>
+        <option>Cardiología Veterinaria</option>
+        <option>Oftalmología Veterinaria</option>
+      </select>
+      <input type="text" id="cedula" placeholder="Cédula profesional" required>
+      <button type="submit">REGISTRARME</button>
+    </form>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const emailParam = params.get('email');
+    if (emailParam) document.getElementById('email').value = emailParam;
+  </script>
+
+  <script>
+    document.getElementById('especialistaForm').addEventListener('submit', e => {
+      e.preventDefault();
+      
+      // CAMBIO: Obtener nombre y apellidos por separado
+      const correo = document.getElementById('email').value.trim().toLowerCase();
+      const nombre = document.getElementById('nombre').value.trim();
+      const apellidos = document.getElementById('apellidos').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const pwd = document.getElementById('password').value.trim();
+      const calle = document.getElementById('calle').value;
+      const consultorio = document.getElementById('consultorio').value.trim();
+      const especialidad = document.getElementById('especialidad').value;
+      const cedula = document.getElementById('cedula').value.trim();
+
+      // CAMBIO: Validar que nombre y apellidos no estén vacíos
+      if (!correo || !nombre || !apellidos || !pwd || !calle || !especialidad || !cedula) {
+        alert('Completa los campos obligatorios.');
+        return;
+      }
+
+      const key = `register-especialista-${correo}`;
+      
+      // CAMBIO: Guardar nombre y apellidos por separado + mantener contrasena con el mismo nombre
+      const datos = { 
+        correo, 
+        nombre,           // ← Campo separado
+        apellidos,        // ← Campo separado 
+        telefono, 
+        contrasena: pwd,  // ← Cambio: usar "contrasena" en lugar de "pwd" para consistencia con API
+        calle, 
+        consultorio, 
+        especialidad, 
+        cedula,
+        descripcion: '', 
+        horario: '', 
+        mascotas: [], 
+        servicios: [] 
+      };
+      
+      localStorage.setItem(key, JSON.stringify(datos));
+      localStorage.setItem('ultimoUsuario', JSON.stringify({ tipo: 'especialista', correo }));
+
+      console.log('✅ Especialista registrado:', {
+        correo: datos.correo,
+        nombre: datos.nombre,
+        apellidos: datos.apellidos,
+        consultorio: datos.consultorio
+      });
+
+      alert('¡Registro exitoso! Ahora puedes iniciar sesión.');
+      window.location.href = '../index.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Consultorio Veterinario | Vetfinder</title>
+  <link rel="stylesheet" href="css/vet-consultorio.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- Header igual al perfil-especialista pero sin botones de edición -->
+    <header>
+      <img src="../imagenes/icono casa.png" alt="Inicio" class="icono-casa" onclick="location.href='../inicio-usuario/inicio.html'">
+      <h1>CONSULTORIO VETERINARIO</h1>
+      <!-- Espaciador para mantener el layout centrado -->
+      <div class="header-spacer"></div>
+    </header>
+
+    <!-- Navegación con 3 tabs -->
+    <nav class="tabs">
+      <button class="tab active" id="tab-consultorio">CONSULTORIO</button>
+      <button class="tab" id="tab-datos">DATOS DEL CONSULTORIO</button>
+      <button class="tab" id="tab-agendar">AGENDAR CITA</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: CONSULTORIO -->
+      <section id="consultorio" class="tab-content active">
+        <div class="card card-top">
+          <!-- CORREGIDO: Cambiado veterinario.jpg por vet.webp -->
+          <img src="../imagenes/vet.webp" alt="Foto Vet" class="foto-vet" id="foto-vet">
+          <div class="info-vet">
+            <input id="nombre-clinica" type="text" placeholder="Nombre de la veterinaria" disabled>
+            <input id="nombre-vet" type="text" placeholder="Nombre completo" disabled>
+            <input id="titulo-vet" type="text" value="Médico Veterinario Zootecnista" disabled>
+            <input id="cedula-vet" type="text" placeholder="Cédula" disabled>
+            <textarea id="descripcion-vet" placeholder="Descripción..." disabled></textarea>
+          </div>
+        </div>
+
+        <div class="card card-bottom">
+          <h3>CONSULTORIO</h3>
+          <div class="fila">
+            <span class="icon">📍</span>
+            <input id="ubicacion" type="text" placeholder="Calle / Ubicación" disabled>
+          </div>
+          <div class="fila">
+            <span class="icon">📞</span>
+            <input id="telefono" type="tel" placeholder="Teléfono" disabled>
+          </div>
+          <div class="fila">
+            <span class="icon">🕒</span>
+            <textarea id="horario" placeholder="Horario" disabled></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DATOS DEL CONSULTORIO -->
+      <section id="datos" class="tab-content">
+        <div class="card">
+          <h3>SERVICIOS Y PRECIOS</h3>
+          <div id="servicios-container" class="serv-list">
+            <!-- Los servicios se inyectan desde JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AGENDAR CITA -->
+      <section id="agendar" class="tab-content">
+        <div class="card">
+          <h3>AGENDAR UNA CITA</h3>
+          
+          <!-- Dropdown de servicios -->
+          <div class="form-group">
+            <label for="servicio-cita">Servicio:</label>
+            <select id="servicio-cita">
+              <option value="">Selecciona un servicio</option>
+            </select>
+          </div>
+
+          <!-- Selección de horario -->
+          <div class="form-group">
+            <label for="horario-cita">Horario disponible:</label>
+            <select id="horario-cita">
+              <option value="">Selecciona un horario</option>
+            </select>
+          </div>
+
+          <!-- Selección de fecha -->
+          <div class="form-group">
+            <label for="fecha-cita">Fecha:</label>
+            <input type="date" id="fecha-cita">
+          </div>
+
+          <!-- Motivo de la consulta -->
+          <div class="form-group">
+            <label for="motivo-cita">Motivo de la consulta:</label>
+            <textarea id="motivo-cita" placeholder="Describe el motivo de tu consulta..."></textarea>
+          </div>
+
+          <!-- Botón enviar -->
+          <button type="button" id="enviar-cita" class="btn-enviar-cita">
+            📅 ENVIAR SOLICITUD DE CITA
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts separados -->
+  <script src="../js/api-config.js"></script>
+  <script src="js/vet-consultorio.js"></script>
+</body>
+</html>
